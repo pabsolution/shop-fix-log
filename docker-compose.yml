@@ -1,0 +1,14 @@
+services:
+  shop-fix-log:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SHOP_FIX_LOG_DB: /data/shop_fix_log.db
+      SHOP_FIX_LOG_SEED: "1"
+    volumes:
+      - shop-fix-log-data:/data
+    restart: unless-stopped
+
+volumes:
+  shop-fix-log-data:

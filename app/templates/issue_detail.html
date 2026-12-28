@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} · Shop Fix Log{% endblock %}
+{% block content %}
+<p class="crumb"><a href="/">Issue board</a> / Fault #{{ issue.id }}</p>
+
+<section class="detail-head">
+  <div>
+    <div class="card-top">
+      <span class="badge status-{{ issue.status }}">{{ status_labels[issue.status] }}</span>
+      <span class="badge priority-{{ issue.priority }}">{{ priority_labels[issue.priority] }}</span>
+      <span class="badge category">{{ category_labels[issue.category] }}</span>
+    </div>
+    <h1>{{ issue.title }}</h1>
+    <p class="lede">{{ issue.description }}</p>
+  </div>
+</section>
+
+{% if error %}
+  <p class="banner error" role="alert">{{ error }}</p>
+{% endif %}
+
+<section class="detail-grid">
+  <article class="panel">
+    <h2>Ticket details</h2>
+    <dl class="detail-list">
+      <div><dt>Reported by</dt><dd>{{ issue.reporter_name }}</dd></div>
+      <div><dt>Created</dt><dd>{{ issue.created_at | when }}</dd></div>
+      <div><dt>Last updated</dt><dd>{{ issue.updated_at | when }}</dd></div>
+      <div><dt>Resolved</dt><dd>{{ issue.resolved_at | when }}</dd></div>
+      <div><dt>Time to close</dt><dd>{{ issue.time_to_close_display or "Still open" }}</dd></div>
+      {% if issue.resolution_notes %}
+        <div>
+          <dt>{% if issue.status == "resolved" %}Resolution notes{% else %}Previous resolution notes{% endif %}</dt>
+          <dd>{{ issue.resolution_notes }}</dd>
+        </div>
+      {% endif %}
+      {% if issue.reopen_note %}
+        <div><dt>Last reopen note</dt><dd>{{ issue.reopen_note }}</dd></div>
+      {% endif %}
+    </dl>
+  </article>
+
+  <article class="panel">
+    <h2>Update status</h2>
+    <p class="hint">Faults move in order: Open → In progress → Resolved. A resolved fault can be reopened with a note.</p>
+
+    {% if issue.status == "open" %}
+      <form method="post" action="/issues/{{ issue.id }}/status">
+        <input type="hidden" name="status" value="in_progress">
+        <button class="button" type="submit">Start work</button>
+      </form>
+    {% elif issue.status == "in_progress" %}
+      <form class="stack-form compact" method="post" action="/issues/{{ issue.id }}/status">
+        <input type="hidden" name="status" value="resolved">
+        <label>
+          Resolution notes
+          <textarea name="resolution_notes" rows="4" required placeholder="What fixed it? Keep it short and practical."></textarea>
+        </label>
+        <button class="button" type="submit">Mark resolved</button>
+      </form>
+    {% elif issue.status == "resolved" %}
+      <form class="stack-form compact" method="post" action="/issues/{{ issue.id }}/status">
+        <input type="hidden" name="status" value="open">
+        <label>
+          Why reopen this fault?
+          <textarea name="reopen_note" rows="4" required placeholder="e.g. The printer jammed again after the lunch rush."></textarea>
+        </label>
+        <button class="button secondary" type="submit">Reopen fault</button>
+      </form>
+    {% endif %}
+  </article>
+</section>
+
+<section class="panel">
+  <h2>History</h2>
+  <ol class="timeline">
+    {% for event in issue.events %}
+      <li>
+        <strong>
+          {% if event.from_status %}
+            {{ status_labels[event.from_status] }} → {{ status_labels[event.to_status] }}
+          {% else %}
+            {{ status_labels[event.to_status] }}
+          {% endif %}
+        </strong>
+        <span>{{ event.created_at | when }}</span>
+        {% if event.note %}<p>{{ event.note }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

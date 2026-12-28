@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.git
+.gitignore
+*.db
+*.sqlite
+*.sqlite3
+.github
+tests
+README.md
+.dockerignore

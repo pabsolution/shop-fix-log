@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Help articles · Shop Fix Log{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Before you log a ticket</p>
+    <h1>Help articles</h1>
+    <p class="lede">Short guides for the shop floor. Try these first. If the kit is still not working, report a fault.</p>
+  </div>
+</section>
+
+<section class="article-grid">
+  {% for article in articles %}
+    <a class="article-card" href="/articles/{{ article.slug }}">
+      <p class="eyebrow">{{ article.audience }}</p>
+      <h2>{{ article.title }}</h2>
+      <p>{{ article.summary }}</p>
+      <span class="text-link">Read the steps</span>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

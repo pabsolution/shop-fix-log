@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} · Shop Fix Log{% endblock %}
+{% block content %}
+<p class="crumb"><a href="/articles">Help articles</a> / {{ article.title }}</p>
+
+<article class="guide">
+  <p class="eyebrow">{{ article.audience }}</p>
+  <h1>{{ article.title }}</h1>
+  <p class="lede">{{ article.summary }}</p>
+
+  <h2>Steps</h2>
+  <ol class="steps">
+    {% for step in article.steps %}
+      <li>{{ step }}</li>
+    {% endfor %}
+  </ol>
+
+  <h2>Please do not</h2>
+  <ul class="plain-list">
+    {% for item in article.do_not %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <p class="banner">{{ article.when_to_log }}</p>
+  <a class="button" href="/issues/new">Report a fault</a>
+</article>
+{% endblock %}

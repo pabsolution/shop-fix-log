@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shop Fix Log{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          <strong>Shop Fix Log</strong>
+          <small>Harbour Lane Coffee · demo</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/" class="{% if page == 'board' %}active{% endif %}">Issue board</a>
+        <a href="/issues/new" class="{% if page == 'report' %}active{% endif %}">Report a fault</a>
+        <a href="/articles" class="{% if page == 'articles' %}active{% endif %}">Help articles</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Shop Fix Log is a demo fault tracker. Sample tickets are made up for training, not real shop outages.</p>
+    </div>
+  </footer>
+</body>
+</html>

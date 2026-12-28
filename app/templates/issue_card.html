@@ -1,0 +1,24 @@
+<a class="issue-card" href="/issues/{{ issue.id }}">
+  <div class="card-top">
+    <span class="badge priority-{{ issue.priority }}">{{ priority_labels[issue.priority] }}</span>
+    <span class="badge category">{{ category_labels[issue.category] }}</span>
+  </div>
+  <h3>{{ issue.title }}</h3>
+  <p>{{ issue.description }}</p>
+  <dl>
+    <div>
+      <dt>Reported by</dt>
+      <dd>{{ issue.reporter_name }}</dd>
+    </div>
+    <div>
+      <dt>Logged</dt>
+      <dd>{{ issue.created_at | when }}</dd>
+    </div>
+    {% if issue.time_to_close_display %}
+      <div>
+        <dt>Time to close</dt>
+        <dd>{{ issue.time_to_close_display }}</dd>
+      </div>
+    {% endif %}
+  </dl>
+</a>
